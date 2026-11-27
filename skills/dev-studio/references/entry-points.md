@@ -68,6 +68,8 @@ The full check, all lanes together, no building.
 
 ## `setup`
 
+First, `first-run-setup.md`: git identity, push policy, commit style, AI mentions, and the offer to copy the starter docs into the owner's workspace. Then:
+
 `environment.md`: the check, missing tools with official install and verify commands for the owner's OS, the database choice, then `SETUP.md`. Offer to update the profile's tool table; write only after a yes.
 
 ## `ship`

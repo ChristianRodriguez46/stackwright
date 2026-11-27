@@ -89,7 +89,7 @@ def main():
 
         code, out = run("check", bad, "--kind", "new")
         ok("EMOJI" not in out and "AI-TRAILER" not in out and "MD-NUMBERED" not in out, "house-style checks are off by default")
-        code, out = run("check", bad, "--kind", "new", "--house-style")
+        code, out = run("check", bad, "--kind", "new", "--house-style", "--no-ai-mentions")
         ok(code == 1 and "GATE: FIX" in out, "messy project fails the gate with exit code 1")
         ok("MD-NUMBERED-NAME  docs/00-primer.md" in out, "numbered Markdown name flagged")
         ok("MD-NUMBERED-NAME  docs/adr-001-stack.md" in out, "ADR-n Markdown name flagged")
@@ -104,7 +104,7 @@ def main():
         ok("node_modules/pkg" not in out and "dist/bundle" not in out, "dependency and build folders are not scanned")
         ok(".studio/ is not ignored" in out and "node_modules/ is not ignored" in out, "gitignore gaps flagged")
 
-        code, out = run("check", bad, "--json", "--house-style")
+        code, out = run("check", bad, "--json", "--house-style", "--no-ai-mentions")
         data = json.loads(out)
         ok(code == 1 and data["fails"] >= 5 and isinstance(data["findings"], list), "--json output parses and counts fails")
 
@@ -148,7 +148,9 @@ def main():
             code, out = run("check", clean)
             ok("AI-COMMIT" not in out, "co-author trailers are allowed by default")
             code, out = run("check", clean, "--house-style")
-            ok(code == 1 and "AI-COMMIT" in out, "co-author trailer in a commit is a FAIL under --house-style")
+            ok("AI-COMMIT" not in out, "--house-style alone does not check AI mentions")
+            code, out = run("check", clean, "--no-ai-mentions")
+            ok(code == 1 and "AI-COMMIT" in out, "co-author trailer in a commit is a FAIL under --no-ai-mentions")
 
             write(clean, ".env", "SECRET=real\n")
             write(clean, "notes.txt", "draft\n")

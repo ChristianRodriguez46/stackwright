@@ -33,7 +33,7 @@
 - **Cloud and hosting accounts:**
 - **Monthly hosting budget:**
 - **Store or developer accounts:**
-- **Design tools:** (for example Figma, and whether your plan caps MCP calls)
+- **Design tools:** Figma account to connect? yes, connected / yes, exports only / no account. Plan (if it caps MCP calls):
 
 ## Installed tools
 
@@ -101,19 +101,19 @@ Delete any line you do not care about; the skill default applies.
 - Decisions: one `docs/decisions.md` / ADR folder
 - Required files (README, CHANGELOG, SETUP, others):
 
-**Git**
-- Commit message style: (for example plain statements, or Conventional Commits)
-- Author identity and attribution trailers: (for example "no AI co-author lines")
-- May Claude push, open pull requests or merge? (default: only when asked)
+**Git** (dev-studio asks these on first use; your answers go here)
+- Author identity: `git config user.name` = __, `git config user.email` = __
+- Push policy: ask before each push (default) / push or open PRs when I ask / never push, give me the commands
+- Commit message style: "Added ..." and "Revised ...", no prefixes (default) / Conventional Commits / the repo's style
+- AI mentions in commits, docs and code: none, no co-author trailers / host default trailers only / no preference
 - Branch naming:
 
 **Delivery**
 - Branch or pull request / zip with `.git` / changed files only
 
-**House style (optional)**
+**House style (optional; enforced by `studio.py check --house-style`)**
 - [ ] No emojis in docs or UI
 - [ ] No numbers in Markdown file names or headings
-- [ ] No mention of AI in commits, docs or code (enforced by `studio.py check --house-style`)
 
 **Icons and assets**
 - Icon library: Lucide / Heroicons / Tabler / other

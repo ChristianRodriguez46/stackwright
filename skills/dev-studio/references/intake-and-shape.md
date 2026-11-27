@@ -10,7 +10,7 @@ Two batches of at most 4 multiple-choice questions:
 1. OS and chip, admin rights, editor; laptop only, VPS or shared hosting; domain and monthly budget.
 2. Home stack and comfort, experience with the services involved, learning goals and how much explanation they want; target role and portfolio.
 
-Ask for the version-check output, or run the checks yourself when the session can reach the owner's machine (`references/environment.md` §1). If a portfolio repo exists, infer what you can and mark those entries *(inferred)*. Offer to save the profile (start from `assets/DEVELOPER_PROFILE.template.md`) to the owner's docs folder; write only after a yes. The interview is optional: an owner who says "skip" gets sensible defaults, each labeled as an assumption.
+Ask for the version-check output, or run the checks yourself when the session can reach the owner's machine (`references/environment.md` §1). If a portfolio repo exists, infer what you can and mark those entries *(inferred)*. Offer to save the profile (start from `assets/starter-docs/DEVELOPER_PROFILE.md`) to the owner's docs folder; write only after a yes. The interview is optional: an owner who says "skip" gets sensible defaults, each labeled as an assumption.
 
 An old or incomplete profile: confirm only what this project depends on.
 
@@ -21,11 +21,11 @@ Ask once if the profile lacks them; offer to save. Defaults in brackets.
 | Area | What to settle |
 |---|---|
 | Docs | Voice [neutral; first person for a personal portfolio]; decisions in one `docs/decisions.md` [or the repo's existing ADR folder] |
-| Git | Commit message style [the repo's existing style, else plain statements of what changed]; author identity and attribution trailers [host default]; branch naming; whether Claude may push or open PRs [ask] |
+| Git | Asked in `first-run-setup.md`: author identity (`git config user.name`, `user.email`); push policy [ask before each push]; commit message style ["Added …", "Revised …", no prefixes or process notes]; AI mentions and co-author trailers [ask]; branch naming |
 | Delivery | A branch or pull request, or a zip with `.git` included; changes handed over by size |
 | Learning | Level [Light], exercise format [none], tutor timing [one pass at the end] |
 | Effort and budget | Base effort [medium]; budget tight or normal |
-| House style (optional) | No emojis in docs, no numbered Markdown names, no AI mentions or trailers. Off unless the owner turns it on; `studio.py check --house-style` enforces it |
+| House style (optional) | No emojis in docs, no numbered Markdown names. Off unless the owner turns it on; `studio.py check --house-style` enforces it |
 
 ## 3. Recon of existing code
 

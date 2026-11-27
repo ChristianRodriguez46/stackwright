@@ -174,6 +174,6 @@ When the owner or dev-studio says learning mode is on, add a short "why this, an
 | `references/quick-builders.md` | builder; direct when the owner names a builder or asks to start from or mix one |
 | `references/creative-direction-and-templates.md` | direct, builder, redesign full: interpreting the brief, branching and merging concepts, originality checks, saving reusable templates and code patterns |
 | `assets/quick-builders/` | The Display panel (`prefs.js`, `prefs.css`) and the builders' signature snippets. No third-party library source is bundled |
-| `references/tools-and-assets.md` | Figma, screenshots, fonts, icons, photos, outside tools, brand fetch |
+| `references/tools-and-assets.md` | Figma (ask once whether the owner has an account to connect), screenshots, fonts, icons, photos, outside tools, brand fetch |
 
 All scripts need Python 3.8+ and nothing else (`py` on Windows); run them with `--help` for usage. Tests: `python3 scripts/test/run_tests.py`.

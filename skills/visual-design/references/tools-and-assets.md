@@ -1,10 +1,10 @@
-# Tools and assets on a free plan
+# Tools and assets
 
 Load when a mode needs Figma, screenshots, fonts, icons, photos or an outside tool. Licenses are always stated before an asset is added.
 
 Contents
 1. Design in code
-2. Figma (optional, capped)
+2. Figma (optional)
 3. Screenshots and evidence
 4. Fonts
 5. Icons
@@ -18,7 +18,12 @@ HTML mockups and comparison pages cost nothing, show real type, color and motion
 
 ## 2. Figma (optional)
 
-- Some Figma plans cap the MCP read tools per month (check Figma's rate-limits page for the owner's plan). When the owner says their plan is capped, ask before each call and spend reads only on the frame that matters.
+- **Ask first, once per chat or workspace,** the first time a design job could use Figma (a `direct`, `mockup`, `tokens` or `redesign` run, or the owner mentions a Figma file): "Do you have a Figma account you'd like to connect?" Offer the choices as clickable options:
+  - **Yes, it's connected** (or connect it now): use the Figma tools in this session. Ask which plan they are on only if it matters: some plans cap MCP read calls per month (check Figma's rate-limits page), and on a capped plan ask before each call.
+  - **Yes, but I'd rather not connect it:** work from exports the owner attaches (PNG, SVG, PDF).
+  - **No Figma account:** design in code (§1), which needs no account. Do not suggest signing up unless the owner asks.
+  When the Figma connector is not available in this session but the owner wants it, say so in one line and point them to their connector settings.
+- Save the answer to the profile's Working preferences (Design tools) when the owner agrees, so it is not asked again.
 - Read with purpose: a screenshot of the frame that matters, or its variables when tokens are the question, rather than browsing a file call by call.
 - **Prefer exports:** the owner exports the frame as PNG or SVG and attaches it, which costs nothing.
 - Write to Figma only when the owner asks. Any Figma skill the session offers (design-to-code, generate-library) loads before its tools, as that skill requires.

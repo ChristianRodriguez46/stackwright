@@ -1,13 +1,13 @@
 #!/usr/bin/env python3
 """Deterministic delivery helpers for dev-studio.
 
-  studio.py check   <repo> [--kind new|existing] [--json] [--house-style]
+  studio.py check   <repo> [--kind new|existing] [--json] [--no-ai-mentions] [--house-style]
   studio.py zip     <repo> --out <file.zip> [--no-git] [--keep NAME ...]
   studio.py changed <repo> --base <ref> --out <file.zip> [--include-uncommitted]
 
 check    Scans a project before delivery: secrets, scratch folders, .gitignore, docs.
-         --house-style adds the optional style checks (AI trailers, emojis, numbered
-         Markdown names). Prints one line per finding and a GATE line.
+         --no-ai-mentions adds AI trailer and mention checks (files and commits);
+         --house-style adds emoji and numbered Markdown name checks. Prints one line per finding and a GATE line.
          Exit code 1 when any FAIL is found, 0 otherwise.
 zip      Builds the delivery zip of a whole project: keeps .git, leaves out dependency
          folders, build output, secrets and .studio/.
@@ -143,7 +143,7 @@ class Report:
         return fails, warns
 
 
-def check_repo(repo, kind, house=False):
+def check_repo(repo, kind, house=False, no_ai=False):
     report = Report()
     skip = skip_dirs_for(repo)
     files = list(walk_files(repo, skip))
@@ -178,9 +178,9 @@ def check_repo(repo, kind, house=False):
         in_fence = False
         for number, line in enumerate(text.splitlines(), 1):
             where = "%s:%d" % (rel, number)
-            if house and AI_TRAILER.search(line):
+            if no_ai and AI_TRAILER.search(line):
                 report.add("FAIL", "AI-TRAILER", where, "co-author, session or 'generated with' line")
-            elif house and AI_MENTION.search(line):
+            elif no_ai and AI_MENTION.search(line):
                 report.add("WARN", "AI-MENTION", where, "names an AI tool; remove unless the project itself uses it")
             if house and EMOJI.search(line):
                 report.add("FAIL" if is_doc else "WARN", "EMOJI", where, "emoji found; use words or an inline SVG icon")
@@ -203,7 +203,7 @@ def check_repo(repo, kind, house=False):
             if rel.startswith(".studio/"):
                 report.add("FAIL", "STUDIO-TRACKED", rel, ".studio/ is scratch and must not be committed")
                 break
-        log = git(repo, "log", "--format=%H%x1f%an%x1f%ae%x1f%B%x1e") if house else ""
+        log = git(repo, "log", "--format=%H%x1f%an%x1f%ae%x1f%B%x1e") if no_ai else ""
         for entry in (log or "").split("\x1e"):
             parts = entry.strip("\n").split("\x1f")
             if len(parts) < 4:
@@ -240,7 +240,7 @@ def cmd_check(args):
     if not os.path.isdir(repo):
         print("error: not a folder: %s" % args.repo, file=sys.stderr)
         return 2
-    report = check_repo(repo, args.kind, args.house_style)
+    report = check_repo(repo, args.kind, args.house_style, args.no_ai_mentions)
     fails, warns = report.totals()
     if args.json:
         print(json.dumps({"fails": fails, "warnings": warns, "findings": report.items}, indent=2))
@@ -343,9 +343,12 @@ def main(argv=None):
     p_check.add_argument("--kind", choices=["new", "existing"], default="existing",
                          help="'new' also checks for the docs a delivered project carries")
     p_check.add_argument("--json", action="store_true")
+    p_check.add_argument("--no-ai-mentions", action="store_true",
+                         help="fail on AI co-author or session trailers and flag AI-tool mentions, in files and commits "
+                              "(use when the owner chose no AI mentions)")
     p_check.add_argument("--house-style", action="store_true",
-                         help="also enforce the optional house style: no AI trailers or mentions in files and "
-                              "commits, no emojis, no numbered Markdown names or headings, no status lines in docs")
+                         help="also enforce the optional house style: no emojis, no numbered Markdown names or "
+                              "headings, no status lines in docs")
     p_check.set_defaults(func=cmd_check)
     p_zip = sub.add_parser("zip", help="delivery zip of a whole project")
     p_zip.add_argument("repo")

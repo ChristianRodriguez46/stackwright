@@ -76,22 +76,35 @@ The agents carry no tool restrictions, so a reviewer can load a specialist skill
 - `references/playbooks/tech-stack-playbook.md`: platforms, a project-type catalog, a language learning map and per-language commands.
 - `references/playbooks/node-scaffolding.md`: official scaffold commands for Vite, Next.js, Nuxt, SvelteKit and Astro.
 - `references/playbooks/project-spec-template.md`: a spec to fill in before `/dev-studio new`.
-- `assets/DEVELOPER_PROFILE.template.md`: an optional profile so the skill knows your machine, stack, goals and working preferences.
+- `assets/starter-docs/`: starter copies of the owner docs (developer profile, engineering standards, Definition of Done, environment setup, privacy and compliance, learning and portfolio) to keep and edit in your own workspace.
 
 **Quick builders** (in `skills/visual-design/`): six named visual starting points (Low sun, Field notes, Playfield, Lab map, Redline, Compile) as recipes in `references/quick-builders.md`, plus working code in `assets/quick-builders/`: a Display settings panel (motion, theme, text size, link underlines) and two signature canvas snippets. `references/creative-direction-and-templates.md` covers interpreting a brief, branching and merging concepts, originality checks and saving reusable templates and patterns.
 
 **Libraries are referenced, not bundled.** The skills know which libraries to reach for (shadcn/ui, Tailwind, Base UI, Radix, Motion, GSAP, anime.js, Three.js, OGL, Lottie, Playwright, axe-core and more) and where their official sources are, in `skills/ui-build/references/libraries.md` and `skills/motion-design/references/libraries.md`. Your project installs what it uses and lists it in `CREDITS.md`.
 
+## First run
+
+The first time you use `dev-studio` in a new chat or workspace, it asks a few questions before it commits anything, and offers to save the answers:
+
+- **Git identity:** the output of `git config user.name` and `git config user.email` (or the name and email to use), so commits carry your credentials. It never asks for passwords, tokens or keys; push authentication stays on your machine or in your connected account.
+- **Push policy:** ask before each push, push or open pull requests when you ask, or never push (it gives you the commands).
+- **Commit style:** by default plain statements of what was done ("Added ...", "Revised ..."), or Conventional Commits, or the repo's existing style.
+- **AI mentions:** whether commits, docs and code may mention AI tools or carry co-author trailers.
+
+It also offers once to copy the starter docs, playbooks and templates into your workspace, so your own versions override the defaults. The first time a design job could use Figma, `visual-design` asks whether you have a Figma account to connect; without one, it designs in code.
+
+`/dev-studio setup` asks again at any time.
+
 ## Make it yours
 
 Everything works with no setup. To customize, keep your own docs in one folder (a claude.ai Project folder `dev-studio/`, `~/.dev-studio/`, or your repo's `docs/standards/`):
 
-- `DEVELOPER_PROFILE.md` (start from the template): your machine, home stack, learning level and **Working preferences**, such as commit style, attribution trailers, whether Claude may push or open pull requests, doc voice and delivery format.
-- Your own copies of any playbook or template (`TECH_STACK_PLAYBOOK.md`, `templates/<type>.md`, `DEFINITION_OF_DONE.md`, `ENGINEERING_STANDARDS.md` and so on). A copy you keep wins over the bundled one.
+- `DEVELOPER_PROFILE.md`: your machine, home stack, learning level and **Working preferences** (the first-run answers live here).
+- Your own copies of any starter doc, playbook or template (`ENGINEERING_STANDARDS.md`, `DEFINITION_OF_DONE.md`, `TECH_STACK_PLAYBOOK.md`, `templates/<type>.md` and so on). A copy you keep wins over the bundled one.
 
 The order is: your words in the chat, then your Working preferences, then the repo's own guidance (`CLAUDE.md`, `AGENTS.md`), then your docs, then the skills' defaults.
 
-An optional house style (no emojis in docs, no numbered Markdown names, no AI mentions or co-author trailers) is off by default. Turn it on in your profile; `python3 skills/dev-studio/scripts/studio.py check <repo> --house-style` enforces it.
+The delivery check follows your answers: `python3 skills/dev-studio/scripts/studio.py check <repo> --no-ai-mentions` when you chose no AI mentions, and `--house-style` for the optional no-emoji, no-numbered-file-name style.
 
 ## Requirements for the helper scripts
 

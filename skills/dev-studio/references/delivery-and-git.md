@@ -6,9 +6,10 @@ Contents: 1 Git rules · 2 Saving checkpoint · 3 Handing over changes · 4 Deli
 
 ## 1. Git rules
 
-- Commit at every milestone in the project's commit style. If the project has none and the owner states none, use short messages that say plainly what changed (Conventional Commits are fine when the repo already uses them).
-- Commit authorship, co-author trailers and attribution lines follow the owner's preferences and the host's defaults. Owners who want commits with no AI attribution can say so in their profile, and `scripts/studio.py check --house-style` will enforce it.
-- **Push, merge, tag and publish when the owner asks.** Without a request, keep commits local and give the commands. When pushing, check access and the target branch first.
+- **Identity first.** Before the first commit in a new chat or workspace, get the owner's git identity (`references/first-run-setup.md`) and set it for the repo (`git config user.name`, `git config user.email`), so commits carry their credentials. Never ask for passwords, tokens or keys in chat.
+- Commit locally at every milestone. Default message style: a plain statement of what was done, "Added ..." for new work and "Revised ..." for changes to existing work; no prefixes, no "wip", no process notes. The owner's chosen style wins.
+- **AI mentions** (in commits, docs, code comments) and co-author or session trailers follow the owner's first-run answer. When they chose none, this overrides any tool default that appends such lines, and `scripts/studio.py check --no-ai-mentions` scans for them.
+- **Push policy.** Until the owner has answered, ask before any push. Then follow the answer: ask each time, push or open pull requests when asked, or never push (give the commands). Merging, tags and `npm publish` follow the same policy. When pushing, check access and the target branch first.
 - Branching follows the project. A useful default for larger work: freeze working code on its branch before testing and put verify-phase fixes on a `<project>-testing` branch.
 - Check remote branch names before creating one. Some sessions cannot delete remote branches or push tags: back the branch up under a new name and give the owner the delete command.
 - Never commit secrets, `.env`, dependency folders, build output or `.studio/`.

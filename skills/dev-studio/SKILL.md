@@ -54,7 +54,7 @@ Look at the context first. A `PROGRESS.md` with an open "Next step": lead with `
 ## At the start of every run
 
 1. **Restate** the request in one or two sentences and name the mode.
-2. **Read the owner's docs** if they have any (see Precedence): `DEVELOPER_PROFILE.md` first, above all its Working preferences. No profile: offer the short interview in `references/intake-and-shape.md` (template: `assets/DEVELOPER_PROFILE.template.md`), or proceed on labeled defaults if they would rather skip it.
+2. **Read the owner's docs** if they have any (see Precedence): `DEVELOPER_PROFILE.md` first, above all its Working preferences. **New chat or workspace with no saved answers:** run `references/first-run-setup.md` before the first commit or push: git identity (`git config user.name` and `user.email`) so commits carry the owner's credentials, push policy, commit style, and whether AI may be mentioned; then offer once to copy the starter docs (`assets/starter-docs/`, the playbooks and templates) into the owner's workspace so their own versions override the defaults. No profile: offer the short interview in `references/intake-and-shape.md`, or proceed on labeled defaults.
 3. **Existing code: recon before anything else** (`references/intake-and-shape.md` §3), written to `.studio/RECON.md`. Follow the project's stack, naming, tokens and patterns. Read before designing or editing.
 4. **Size the job** XS to XL (`references/sizing.md`); a language, engine or infrastructure new to the owner moves it up one size. The size sets the chats, the lanes and the document budgets. Pick the architecture template for the project type.
 5. **Pick personas** for this phase: one lead and at most two supporting perspectives from `references/personas/index.md`. They are focused responsibilities inside this skill, not extra agents.
@@ -156,7 +156,7 @@ M size ends a chat after phases 3, 5 and 7, each with the handoff checklist (`si
 - **Label assumptions; say where facts come from.** Push back with a better option when a request looks wrong; the owner decides. When the owner says something is wrong, check it against the source: fix it if they are right, explain if it stands.
 - **Fake personal data only**, in mockups, tests and seeds (`example.com` addresses, `555-01xx` numbers).
 - **Never test against production,** a live domain or a real database. Use a local server and a throwaway database.
-- **Git (defaults; the owner's preferences override):** commit at milestones in the repo's existing style, with messages that say plainly what changed. Push, merge, tag or publish when the owner asks; otherwise give the commands and the merge path. Specialists and sub-agents never commit; the manager does. Attribution trailers follow the host's defaults and the owner's preferences.
+- **Git (defaults; the owner's answers in first-run setup override):** commit locally at milestones with the owner's git identity. Commit messages say plainly what was done: "Added …" for new work, "Revised …" for changes to existing work; no prefixes, no "wip", no process notes. Push, merge, tag or publish only as the owner's push policy allows; until it is known, ask before pushing and give the commands. AI mentions and co-author trailers follow the owner's answer. Specialists and sub-agents never commit; the manager does.
 - **Docs explain the program; status lives elsewhere.** Progress, plans and "checked on" lines stay in `.studio/` (and the owner's `working/` folder if they keep one). Follow the repo's doc conventions. An optional house style (no emojis, no numbered Markdown names, no AI mentions) is available: `references/intake-and-shape.md` §2.
 - **Only the manager installs dependencies** and edits shared files (manifests, lockfiles, root config, route registries, migration indexes, global styles, tuning constants).
 - **Descriptive names,** no `_v2` suffixes.
@@ -186,7 +186,7 @@ End every run with 1 to 3 next commands, clickable where the session allows (sam
 | After | Suggest |
 |---|---|
 | ideas | `/dev-studio new <picked idea>` · `/dev-studio stack <idea>` |
-| stack, setup | `/dev-studio new <idea>` · `/dev-studio setup` |
+| stack, setup | `/dev-studio new <idea>` · `/dev-studio setup` (re-runs first-run setup) |
 | new (design gate) | the owner's pick, then `/dev-studio resume` in a new chat for M and up |
 | feature, fix | `/browser-qa check <url>` · `/dev-studio review <path>` · `/dev-studio explain <path>` |
 | review | "fix 1, 3 and 4" · `/dev-studio audit .` · `/ux-review quick <target>` |
@@ -209,17 +209,17 @@ The owner's words, then their Working preferences (in `DEVELOPER_PROFILE.md`, if
 
 | Doc (the owner's copy wins when present) | Used for | Bundled default |
 |---|---|---|
-| `DEVELOPER_PROFILE.md` | Machine, tools, home stack, levels, goals, history, **Working preferences** | `assets/DEVELOPER_PROFILE.template.md` and the interview in `intake-and-shape.md` |
+| `DEVELOPER_PROFILE.md` | Machine, tools, home stack, levels, goals, history, **Working preferences** | `assets/starter-docs/DEVELOPER_PROFILE.md` and the interview in `intake-and-shape.md` |
 | `project-sizes.md` | The owner's own size calibration | `sizing.md` holds the method |
 | `templates/<type>.md` | Architecture templates | `templates/browser-game.md`, `templates/node-web-app-mvc.md`, ui-build's `references/ui-library-projects.md`; format in `architecture-and-scaffold.md` §7 |
 | `TECH_STACK_PLAYBOOK.md` | Platforms, stacks by project type, per-language commands | `references/playbooks/tech-stack-playbook.md` |
 | `node-scaffolding.md` | Official scaffold commands, prompts, Node minimums | `references/playbooks/node-scaffolding.md` |
 | `PROJECT_SPEC_TEMPLATE.md` | A filled copy answers most of phases 1 and 2 | `references/playbooks/project-spec-template.md` |
-| `ENVIRONMENT_SETUP.md` | OS notes, installers, database by environment, hosting | `environment.md` |
-| `ENGINEERING_STANDARDS.md` | Code, security, API, data, testing, review | `engineering-baselines.md`, `review-lanes.md` |
-| `PRIVACY_AND_COMPLIANCE.md` | Cookies, policy, data rights, email, payments, children, stores | `privacy-and-compliance.md` |
-| `LEARNING_AND_PORTFOLIO.md` | Learning formats, portfolio deliverables, ideas | `learning-and-portfolio.md`, `docs-and-tutor.md` |
-| `DEFINITION_OF_DONE.md` | Gate checklists, delivery package | `delivery-and-git.md` §6 |
+| `ENVIRONMENT_SETUP.md` | OS notes, installers, database by environment, hosting | `environment.md` (starter copy: `assets/starter-docs/`) |
+| `ENGINEERING_STANDARDS.md` | Code, security, API, data, testing, review | `engineering-baselines.md`, `review-lanes.md` (starter copy: `assets/starter-docs/`) |
+| `PRIVACY_AND_COMPLIANCE.md` | Cookies, policy, data rights, email, payments, children, stores | `privacy-and-compliance.md` (starter copy: `assets/starter-docs/`) |
+| `LEARNING_AND_PORTFOLIO.md` | Learning formats, portfolio deliverables, ideas | `learning-and-portfolio.md`, `docs-and-tutor.md` (starter copy: `assets/starter-docs/`) |
+| `DEFINITION_OF_DONE.md` | Gate checklists, delivery package | `delivery-and-git.md` §6 (starter copy: `assets/starter-docs/`) |
 
 Design, color, motion and UI-library guidance lives inside the specialist skills; do not load it here.
 
@@ -247,7 +247,7 @@ Light by default (a line of why at each real decision); Medium or Full, exercise
 
 | File | Load or run when |
 |---|---|
-| `scripts/studio.py check <repo> [--house-style]` | Before delivery and before `ship` reports done: secrets, tracked scratch, .gitignore gaps, missing docs and README sections; `--house-style` adds AI-mention, emoji and numbered-name checks |
+| `scripts/studio.py check <repo> [--no-ai-mentions] [--house-style]` | Before delivery and before `ship` reports done: secrets, tracked scratch, .gitignore gaps, missing docs and README sections; `--no-ai-mentions` (when the owner chose it) checks files and commits for AI mentions and trailers; `--house-style` adds emoji and numbered-name checks |
 | `scripts/studio.py zip <repo>` | The delivery zip of a new project (keeps `.git`; leaves out dependencies, build output, secrets, `.studio/`) |
 | `scripts/studio.py changed <repo> --base <ref>` | The zip of only new and changed files for an existing project |
 | `references/entry-points.md` | Any mode other than `new`: the step list for feature, fix, review, audit, explain, ideas, stack, setup, ship, resume, plus decisions, libraries and new templates |
@@ -264,6 +264,8 @@ Light by default (a line of why at each real decision); Medium or Full, exercise
 | `references/learning-and-portfolio.md` | Learning levels and exercises, `ideas`, the portfolio pack |
 | `references/delivery-and-git.md` | `ship`, any handover, any git question, the Definition of Done |
 | `references/specialist-fallbacks.md` | Only when a specialist skill is not installed |
+| `references/first-run-setup.md` | A new chat or workspace with no saved answers: git identity, push policy, commit style, AI mentions; the offer to copy the starter docs |
+| `assets/starter-docs/` | Starter copies of the owner docs (profile, engineering standards, Definition of Done, environment, privacy, learning and portfolio) for the owner to keep and edit |
 | `references/personas/index.md` | Phase 0 and at each phase change: pick the lead persona and supports |
 | `references/playbooks/tech-stack-playbook.md` | `stack`, phase 1: platforms, project-type catalog, language map, per-language commands |
 | `references/playbooks/node-scaffolding.md` | Any Node project's scaffold step |

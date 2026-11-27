@@ -34,7 +34,7 @@ Look at the context first. No project files and no board: lead with `study` ("st
 | Local HTML file | same as a URL, no network needed | same | n/a |
 | Screen recording (mp4, mov, webm) | inventory, contact sheet, scene sheet, motion tiles, key frames, palette | durations from motion tiles (each cell = 100 ms), palette from key frames | n/a |
 | Screenshot or image | read by eye plus palette sampling; type and layout are estimated, and the board says so | palette and contrast only | n/a |
-| Figma export (PNG, PDF) or a Figma link | treat as screenshots; with a Figma connection, also read variables and motion data (see `references/process.md`) | values from variable definitions if present | n/a |
+| Figma export (PNG, PDF) or a Figma link | treat as screenshots; with a Figma connection, also read variables and motion data (see `references/process.md`). No connection yet: ask once whether the owner has a Figma account to connect (visual-design `references/tools-and-assets.md` §2) | values from variable definitions if present | n/a |
 | Nothing | use the current project's `.studio/design/` and any recordings in `.studio/references/` or the owner's docs folder; if none, ask for references | measure the project's own running site, to compare with a reference | the existing board |
 
 ## Existing projects
