@@ -1,0 +1,23 @@
+/* shadcn v3 style: bare HSL channels, plus a v4 @theme block */
+@tailwind base;
+@layer base {
+  :root {
+    --background: 0 0% 100%;
+    --foreground: 222.2 84% 4.9%;
+    --muted-foreground: 215.4 16.3% 46.9%;
+    --primary: 222.2 47.4% 11.2%;
+    --primary-foreground: 210 40% 98%;
+    --ring: 215 20.2% 65.1%;
+    --faint: 220 9% 70%;
+  }
+  .dark {
+    --background: 222.2 84% 4.9%;
+    --foreground: 210 40% 98%;
+    --muted-foreground: 215 20.2% 65.1%;
+  }
+}
+@theme inline {
+  --color-brand: oklch(0.55 0.15 40);
+  --color-brand-hover: color-mix(in oklch, var(--color-brand) 85%, black);
+  --color-on-brand: var(--color-paper, #fffaf3);
+}

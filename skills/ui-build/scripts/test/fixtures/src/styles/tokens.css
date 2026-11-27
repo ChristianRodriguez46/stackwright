@@ -1,0 +1,12 @@
+:root {
+  --background: #ffffff;
+  --foreground: oklch(0.2 0 0);
+  --radius: 8px;
+}
+.dark {
+  --background: #0b0b10;
+}
+@theme inline {
+  --color-background: var(--background);
+  --shadow-sm: 0 1px 3px rgb(20 20 19 / 0.08);
+}

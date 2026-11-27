@@ -1,0 +1,5 @@
+.card { transition: opacity 160ms var(--ease-out), transform 160ms var(--ease-out); }
+.spin { animation: orbit 24s linear infinite; }
+@media (hover: hover) and (pointer: fine) { .card:hover { transform: translateY(-2px); } }
+@keyframes rise { from { opacity: 0; transform: translateY(8px); } to { opacity: 1; transform: none; } }
+@media (prefers-reduced-motion: reduce) { .card, .spin { transition: none; animation: none; } }

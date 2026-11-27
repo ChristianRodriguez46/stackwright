@@ -1,0 +1,13 @@
+:root { --brand: #6366f1; }
+body { color: #000; background: #ffffff; font-family: "Inter", sans-serif; }
+.card { border: 1px solid #e5e7eb; box-shadow: 0 10px 40px rgba(0,0,0,.08); border-radius: 12px; }
+.glow { box-shadow: 0 0 60px #8b5cf6; }
+.brutal { box-shadow: 4px 4px 0 #111; }
+.hero { height: 100vh; width: 100vw; background: linear-gradient(135deg, #6366f1, #a855f7); }
+.btn { transition: all .3s; outline: none; }
+.label { text-transform: uppercase; letter-spacing: 0.12em; font-size: 11px; }
+.reveal { opacity: 0; transform: translateY(20px); }
+.blob { filter: blur(80px); }
+.glass { backdrop-filter: blur(12px); }
+.callout { border-left: 4px solid var(--brand); }
+@keyframes float { from { transform: translateY(0) } to { transform: translateY(-8px) } }

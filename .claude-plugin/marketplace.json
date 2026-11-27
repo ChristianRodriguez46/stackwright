@@ -1,0 +1,18 @@
+{
+  "name": "dev-studio",
+  "owner": {
+    "name": "dev-studio contributors"
+  },
+  "metadata": {
+    "description": "The dev-studio plugin: a manager skill plus six specialist skills for building, designing, reviewing and testing software."
+  },
+  "plugins": [
+    {
+      "name": "dev-studio",
+      "source": "./",
+      "description": "A software studio in seven skills: dev-studio manages a job from idea to delivered code and routes the look, motion, UI code, UX review and browser testing to six specialist skills.",
+      "version": "2.1.0",
+      "license": "MIT"
+    }
+  ]
+}

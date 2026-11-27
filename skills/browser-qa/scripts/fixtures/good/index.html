@@ -1,0 +1,36 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Good fixture page</title>
+<link rel="icon" href="data:,">
+<style>
+  body { margin: 0; font: 16px/1.5 system-ui, sans-serif; color: #111; background: #fff; }
+  a.skip { position: absolute; left: -999px; top: 0; background: #000; color: #fff; padding: 12px 16px; }
+  a.skip:focus { left: 8px; top: 8px; outline: 3px solid #fc0; }
+  header, main, footer { max-width: 40rem; margin: 0 auto; padding: 1rem; }
+  a, button, input { min-height: 44px; min-width: 44px; }
+  a:focus-visible, button:focus-visible, input:focus-visible { outline: 3px solid #0057d9; outline-offset: 2px; }
+  nav a { display: inline-flex; align-items: center; padding: 0 12px; }
+  img { max-width: 100%; height: auto; display: block; }
+  label { display: block; margin-top: 1rem; }
+  input { width: 100%; box-sizing: border-box; padding: 8px; }
+</style>
+</head>
+<body>
+<a class="skip" href="#main">Skip to content</a>
+<header><nav aria-label="Main"><a href="#main">Home</a><a href="#form">Contact</a></nav></header>
+<main id="main" tabindex="-1">
+  <h1>A calm page that passes</h1>
+  <p>This page has labels, alt text, visible focus rings, large targets and no overflow.</p>
+  <img alt="A gray placeholder square" width="64" height="64" src="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='64' height='64'%3E%3Crect width='64' height='64' fill='%23888'/%3E%3C/svg%3E">
+  <form id="form" onsubmit="return false">
+    <label for="email">Email address</label>
+    <input id="email" type="email" autocomplete="email">
+    <p><button type="submit">Send</button></p>
+  </form>
+</main>
+<footer><p>Footer text.</p></footer>
+</body>
+</html>

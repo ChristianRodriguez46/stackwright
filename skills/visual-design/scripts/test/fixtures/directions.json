@@ -1,0 +1,17 @@
+{ "title": "Fieldnotes: color directions",
+  "directions": [
+    { "name": "Harbour", "kind": "safe", "mood": "Chart room at dawn", "structure": "Anchor pair + warm spark",
+      "posture": "Restrained", "spark_use": "glow behind the headline", "glow_use": "lamp light on the hero photo",
+      "share": {"base": "60%", "surface": "25%", "accent": "10%", "spark": "5%"},
+      "colors": { "base": "#f6f3ec", "surface": "#ffffff", "surface-2": "#ece6d8", "text": "#13263a",
+                  "muted": "#4f5d6b", "accent": "#13263a", "accent-contrast": "#f6f3ec", "border": "#8a8f96",
+                  "spark": "#e8893a", "glow": "#f2a65a", "focus": "#1d5fd1" } },
+    { "name": "Ember", "kind": "bold", "mood": "Forge at night", "structure": "Tinted dark, one family", "posture": "Committed",
+      "colors": { "base": "oklch(0.16 0.02 40)", "surface": "oklch(0.21 0.025 40)", "surface-2": "oklch(0.25 0.03 40)",
+                  "text": "oklch(0.96 0.01 60)", "muted": "oklch(0.55 0.03 50)", "accent": "oklch(0.68 0.19 45)",
+                  "accent-contrast": "base", "spark": "oklch(0.8 0.12 200)", "glow": "oklch(0.7 0.2 45 / 0.5)", "focus": "oklch(0.8 0.12 200)" },
+      "pairs": [["accent", "base|surface-2", "large"]] },
+    { "name": "Tidepool", "kind": "wildcard", "mood": "Rock pools and enamel signs", "structure": "Duotone",
+      "colors": { "base": "#e9f4f1", "surface": "#ffffff", "text": "#0b3b3a", "muted": "#3f6d6a",
+                  "accent": "#d2452c", "accent-contrast": "#ffffff", "focus": "#0b3b3a" } }
+  ] }

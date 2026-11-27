@@ -1,0 +1,39 @@
+<!doctype html>
+<html lang="en"><head><meta charset="utf-8"><title>Fixture</title>
+<style>
+  :root { font-size: 16px; }
+  body { margin: 0; background: #0b0816; color: #f4f1fb; font: 400 16px/1.5 Georgia, serif; }
+  .wrap { max-width: 1120px; margin: 0 auto; padding: 48px 24px; }
+  h1 { font: 700 64px/1.05 "Helvetica Neue", Arial, sans-serif; letter-spacing: -0.02em; margin: 0 0 24px; }
+  h2 { font: 600 40px/1.15 Arial, sans-serif; margin: 0 0 16px; }
+  h3 { font: 600 25px/1.2 Arial, sans-serif; margin: 0 0 8px; }
+  .small { font-size: 13px; color: #b4aacb; }
+  section { padding: 64px 0; }
+  .alt { background: #211a3a; }
+  .grid { display: grid; grid-template-columns: repeat(3, 1fr); gap: 24px; }
+  .card { background: #2b2837; padding: 24px; border-radius: 16px; box-shadow: 0 10px 30px rgba(0,0,0,.35);
+          transition: transform 240ms cubic-bezier(0.22, 1, 0.36, 1), box-shadow 240ms cubic-bezier(0.22, 1, 0.36, 1); }
+  .card:hover { transform: translateY(-4px); }
+  .btn { display: inline-block; background: #8f6bff; color: #fff; padding: 12px 24px; border-radius: 9999px; transition: all 120ms ease-out; }
+  .pulse { display: inline-block; width: 16px; height: 16px; background: #f59e4b; border-radius: 50%; animation: pulse 2s ease-in-out infinite; }
+  @keyframes pulse { 50% { transform: scale(1.4); } }
+  @media (max-width: 768px) { .grid { grid-template-columns: 1fr; } h1 { font-size: 40px; } }
+  @media (min-width: 1200px) { .wrap { padding: 80px 24px; } }
+  @media (prefers-reduced-motion: reduce) { .pulse { animation: none; } }
+</style></head>
+<body>
+<div class="wrap">
+  <h1>Fixture heading</h1>
+  <p>Body copy for the fixture page, used to test the measure script.</p>
+  <a class="btn" href="#">Primary action</a> <span class="pulse"></span>
+</div>
+<section class="alt"><div class="wrap">
+  <h2>Section title</h2>
+  <div class="grid">
+    <div class="card"><h3>Card one</h3><p class="small">Small supporting text.</p></div>
+    <div class="card"><h3>Card two</h3><p class="small">Small supporting text.</p></div>
+    <div class="card"><h3>Card three</h3><p class="small">Small supporting text.</p></div>
+  </div>
+</div></section>
+<section><div class="wrap"><h2>Another section</h2><p>More body copy.</p></div></section>
+</body></html>

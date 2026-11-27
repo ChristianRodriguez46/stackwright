@@ -1,0 +1,8 @@
+.card {
+  background: var(--card);
+  padding: var(--space-4);
+  border: 1px solid var(--border);
+  transition: color 0.2s, background-color 0.2s;
+}
+.card button:focus-visible { outline: 2px solid var(--ring); }
+.card button { outline: none; }
