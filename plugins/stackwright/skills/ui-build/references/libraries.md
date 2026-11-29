@@ -108,7 +108,7 @@ Descriptions are the article's, shortened. Links go where the article links. The
 |---|---|---|
 | [Motion](https://motion.dev/docs/react) | Declarative React animation library (formerly Framer Motion) | Use `MotionConfig reducedMotion="user"` |
 | [Motion Primitives](https://motion-primitives.com/docs) | Copy-paste animations built with Motion | |
-| [Animate UI](https://animate-ui.com/docs/icons) | Pre-built animated icons and components | |
+| [Animate UI](https://animate-ui.com) | Pre-built animated icons and components | |
 
 ### shadcn ecosystem
 
@@ -173,7 +173,7 @@ Descriptions are the article's, shortened. Links go where the article links. The
 | [Lightswind](https://lightswind.com/components/chain-carousel) | Carousels and sliders |
 | [Simply UI](https://www.simplyui.io/components/shimmer-button) | Shimmer buttons, loading states |
 | [Kibo UI](https://www.kibo-ui.com/components/dropzone) | Dropzone, file upload |
-| [Sera UI](https://seraui.com/docs/svg-icons) | SVG icons |
+| [Sera UI](https://seraui.com) | SVG icons |
 | [Align UI](https://alignui.com/) | Clean, aligned components |
 | [Coss UI](https://coss.com/ui/docs/components/dialog) | Dialog and modal components |
 | [Square by LN](https://square.lndev.me/) | Minimal, square-based design |
@@ -184,8 +184,8 @@ Descriptions are the article's, shortened. Links go where the article links. The
 |---|---|---|
 | [Gradienty](https://gradienty.codes/) | Copy-paste CSS gradients | |
 | [Border Radius Playground](https://design.dev/tools/border-radius-playground/) | Visualize complex border-radius | |
-| [Red Ketchup Icon Converter](https://redketchup.io/icon-converter) | Convert images to favicons and app icons | |
-| [Lordicon](https://lordicon.com/icons/system/regular/121-bulb) | Animated icons (Lottie, GIF, JSON) | Check the license for free icons |
+| [Red Ketchup Icon Converter](https://redketchup.io) | Convert images to favicons and app icons | |
+| Lordicon | Animated icons (Lottie, GIF, JSON) | Check the license for free icons |
 | [Nucleo App](https://nucleoapp.com/app/) | Icon manager and organizer | Check pricing |
 
 ### Enterprise and dashboards
