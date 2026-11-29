@@ -9,11 +9,9 @@ It works in Claude Code and anywhere Claude loads plugins or skills, for any lan
 In Claude Code:
 
 ```
-/plugin marketplace add <owner>/dev-studio
+/plugin marketplace add ChristianRodriguez46/dev-studio
 /plugin install dev-studio@dev-studio
 ```
-
-Replace `<owner>/dev-studio` with this repository's path on GitHub (or its full URL).
 
 Or clone the repo and point your client at the folder (it is a standard plugin: `.claude-plugin/plugin.json`, `skills/`, `agents/`, `commands/`). To use a single skill without the plugin, copy its folder from `skills/` into your skills directory.
 

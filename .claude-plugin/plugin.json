@@ -2,6 +2,12 @@
   "name": "dev-studio",
   "version": "2.2.0",
   "description": "A software studio in seven skills: dev-studio manages a job from idea to delivered code and routes the look, motion, UI code, UX review and browser testing to six specialist skills, with 36 selectable personas, architecture templates, stack playbooks and quick builders.",
+  "author": {
+    "name": "ChristianRodriguez46",
+    "url": "https://github.com/ChristianRodriguez46"
+  },
+  "homepage": "https://github.com/ChristianRodriguez46/dev-studio",
+  "repository": "https://github.com/ChristianRodriguez46/dev-studio",
   "license": "MIT",
   "keywords": [
     "software",
