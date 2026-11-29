@@ -125,6 +125,12 @@ python3 -I skills/ui-build/scripts/test/run_tests.py
 node skills/browser-qa/scripts/self-test.mjs
 ```
 
+## Privacy, security and scope
+
+- [PRIVACY.md](PRIVACY.md): what the plugin touches, where data goes, and what you control. In short: it collects nothing, runs nothing in the background, and writes only to your project or a folder you choose.
+- [SECURITY.md](SECURITY.md): the safety rules built into the skills, what each helper script reads, writes and runs, and how to report a vulnerability.
+- [SCOPE.md](SCOPE.md): what dev-studio does, what it leaves to you, and where its results stop.
+
 ## Contributing
 
 Persona additions follow the contributor format at the end of `skills/dev-studio/references/personas/index.md`. New quick builders follow "Adding a builder" in `skills/visual-design/references/quick-builders.md`. Keep contributions generic: no personal data, and no third-party library source code.
