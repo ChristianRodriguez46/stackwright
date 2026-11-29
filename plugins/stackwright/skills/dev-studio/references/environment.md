@@ -10,14 +10,24 @@ Read the profile first and ask only what is missing: OS and chip; admin rights; 
 
 When the session is linked to the owner's computer, run the version checks yourself. Otherwise ask them to paste the output.
 
-macOS, Linux or WSL:
-```bash
-for c in "git --version" "node -v" "npm -v" "pnpm -v" "python3 --version" "uv --version" "php -v" "composer -V" "java -version" "dotnet --version" "go version" "rustc --version" "ruby -v" "flutter --version" "docker --version" "psql --version" "mysql --version" "sqlite3 --version"; do echo "== $c"; $c 2>&1 | head -1; done
+Run each line in a terminal (macOS, Linux, WSL or Windows PowerShell) and paste the output:
 ```
-Windows PowerShell:
-```powershell
-"git --version","node -v","npm -v","pnpm -v","python --version","uv --version","php -v","composer -V","java -version","dotnet --version","go version","rustc --version","ruby -v","flutter --version","docker --version","psql --version","mysql --version","sqlite3 --version" | ForEach-Object { "== $_"; try { (Invoke-Expression $_ 2>&1 | Select-Object -First 1) } catch { "not found" } }
+git --version
+node -v
+npm -v
+python3 --version
+php -v
+java -version
+dotnet --version
+go version
+rustc --version
+ruby -v
+docker --version
+psql --version
+mysql --version
+sqlite3 --version
 ```
+On Windows PowerShell, use `python --version` for Python. A "not recognized" or "command not found" line means the tool is not installed. Check only the tools the project needs.
 
 Why each answer matters: install commands differ by OS and chip; Windows web back ends work best in WSL2; iOS builds need a Mac; locked-down laptops need user-level installs; hosting decides the database and whether a server project can go live at all.
 

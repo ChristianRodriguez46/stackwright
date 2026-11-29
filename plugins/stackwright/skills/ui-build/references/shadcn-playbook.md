@@ -1,6 +1,8 @@
 # shadcn playbook
 
-How to work in a shadcn/ui project: read the project first, use the CLI to preview before changing, follow the project's base, and fix what third-party items bring. shadcn/ui is MIT (copy-paste source the project owns). Commands are for the owner to run; this skill does not run installs.
+The commands below are written as `shadcn <command>`. Run them through the project's package runner (npm, pnpm or bun) as the [shadcn CLI docs](https://ui.shadcn.com/docs/cli) show, and only with the owner's go.
+
+How to work in a shadcn/ui project: read the project first, use the CLI to preview before changing, follow the project's base, and fix what third-party items bring. shadcn/ui is MIT (copy-paste source the project owns). Commands that install or change files run only with the owner's go (see the ui-build skill's install rule).
 
 ## Contents
 1. Run `info --json` first
@@ -18,7 +20,7 @@ How to work in a shadcn/ui project: read the project first, use the CLI to previ
 
 ## 1. Run `info --json` first
 
-Ask the owner to run `npx shadcn@latest info --json` in the project (or the project's runner: `pnpm dlx`, `bunx --bun`) and paste the output. Read these fields before writing a line:
+Ask the owner to run `shadcn info --json` in the project (through the project's package runner, as the shadcn CLI docs show) and paste the output. Read these fields before writing a line:
 
 | Field | What you do with it |
 |---|---|
@@ -46,18 +48,18 @@ The shadcn defaults are a floor, not a look. Left alone they produce the stock s
 
 ## 3. Commands you will give the owner
 
-Use the project's runner; examples use `npx`.
+Run each through the project's package runner.
 
 | Job | Command |
 |---|---|
-| New project | `npx shadcn@latest init --name <app> --template vite --preset <style or code> --no-monorepo -y` (templates: `next`, `vite`, `start`, `react-router`, `astro`). Pass `--preset` or `--base`, plus `--no-monorepo`, or `init` stops at a prompt |
-| Existing project | `npx shadcn@latest init` (answers prompts; adds `components.json`) |
-| Add | `npx shadcn@latest add button card dialog` |
+| New project | `shadcn init --name <app> --template vite --preset <style or code> --no-monorepo -y` (templates: `next`, `vite`, `start`, `react-router`, `astro`). Pass `--preset` or `--base`, plus `--no-monorepo`, or `init` stops at a prompt |
+| Existing project | `shadcn init` (answers prompts; adds `components.json`) |
+| Add | `shadcn add button card dialog` |
 | Preview before adding | `add <x> --dry-run` (all affected files), `--diff <file>` (diff of one file), `--view <file>` (file contents) |
-| Find | `npx shadcn@latest search @shadcn -q "sidebar"`; `search owner/repo -q "login"`; `-t ui` filters by type |
-| Docs | `npx shadcn@latest docs button dialog` (URLs for docs and examples; read them before using a component) |
-| Inspect an item | `npx shadcn@latest view @shadcn/button` |
-| Project state | `npx shadcn@latest info --json` |
+| Find | `shadcn search @shadcn -q "sidebar"`; `search owner/repo -q "login"`; `-t ui` filters by type |
+| Docs | `shadcn docs button dialog` (URLs for docs and examples; read them before using a component) |
+| Inspect an item | `shadcn view @shadcn/button` |
+| Project state | `shadcn info --json` |
 
 Always say what each command will change (files, dependencies, CSS) and suggest a clean git state first so the diff shows exactly what happened. `diff` is deprecated in favor of `add --diff`.
 
@@ -91,7 +93,7 @@ Never wrap a trigger in an extra element. When unsure, run `docs <component>` an
 
 ## 7. The MCP server
 
-`npx shadcn@latest mcp init` writes the config for the owner's editor (`.mcp.json` for Claude Code, `.cursor/mcp.json`, `.vscode/mcp.json`). Tools it exposes: list project registries, list and search items, view items with file contents, find examples, and get the add command. It does not replace `info`: project configuration still comes from the CLI. Suggest it when the owner searches registries often; it is the owner's choice to install.
+`shadcn mcp init` writes the config for the owner's editor (`.mcp.json` for Claude Code, `.cursor/mcp.json`, `.vscode/mcp.json`). Tools it exposes: list project registries, list and search items, view items with file contents, find examples, and get the add command. It does not replace `info`: project configuration still comes from the CLI. Suggest it when the owner searches registries often; it is the owner's choice to install.
 
 ## 8. After adding third-party items
 
@@ -149,4 +151,4 @@ Each rule: why, then a wrong and a right form in words. Code pairs are in the do
 
 ## 12. Optional: shadcn's own agent skill
 
-shadcn ships an official agent skill (inject project context, enforce the rules above, include evals). The owner can install it with `npx skills add shadcn/ui`. It overlaps this playbook and is the owner's choice; this skill works without it. When both are present, the owner's DESIGN.md and this skill's theming guidance win on look, and the shadcn skill wins on exact CLI behavior.
+shadcn ships an official agent skill (inject project context, enforce the rules above, include evals). The owner can install it by following the shadcn docs. It overlaps this playbook and is the owner's choice; this skill works without it. When both are present, the owner's DESIGN.md and this skill's theming guidance win on look, and the shadcn skill wins on exact CLI behavior.

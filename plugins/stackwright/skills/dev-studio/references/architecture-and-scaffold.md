@@ -58,10 +58,16 @@ Gate: install, build, lint, type check and the placeholder test all run; contrac
 
 ## 6. Node scaffolding
 
-For any Node-based project, **do not write the starter layout by hand.** Run the framework's official scaffolder (in this session when it has a shell and network, otherwise the owner runs it on their machine), so the project matches what the real tool produces today. `references/playbooks/node-scaffolding.md` holds known frameworks in detail (prompts and answers, Node minimums, ports, first files, doc links).
+For a Node-based project, the framework's official scaffolder produces a layout that matches what the real tool generates today. How it is used depends on where the session runs (`references/working-environments.md`). `references/playbooks/node-scaffolding.md` holds known frameworks in detail (prompts and answers, Node minimums, ports, first files, doc links).
+
+- **Terminal session with a shell in the owner's project** (Claude Code, with the owner's permission to run commands): run the scaffolder yourself, then continue.
+- **Web or app chat** (a cloud workspace, no access to the owner's machine):
+  - **The owner asked you to build it:** build the project yourself, starting from the scaffolder when the workspace can run it, or by writing the layout the official scaffolder would produce. Do not ask the owner to run anything first.
+  - **At delivery, once:** mention that for the next project they can run the official scaffolder on their machine (the command and prompts from `node-scaffolding.md`) and share the folder as a zip. Building on that layout saves time and usage in the chat.
+  - **The owner wants to save usage, or asks how to start:** give the scaffold steps below up front, and work from what they share.
 
 1. **Check the official docs** on the framework's own site (web search), not blogs or memory: the create command, the minimum Node version against the profile, the prompts and recommended answers, the flag that stops the scaffolder from setting up git, the dev command and URL. For a framework already in `node-scaffolding.md`, re-check only if it has had a major release since that entry's changelog date.
-2. **When the owner runs it, give them, in one message:**
+2. **When the owner runs it (they asked to, or want to save usage), give them, in one message:**
    - the exact command with their app name (npm needs `--` before flags in `npm create`);
    - the prompts they will see and what to answer;
    - the git command, always: `cd <app> && git init && git add -A && git commit -m "init"`;

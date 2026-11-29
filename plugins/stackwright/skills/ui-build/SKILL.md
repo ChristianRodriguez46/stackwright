@@ -46,7 +46,7 @@ Look at the context first. No project files: lead with `setup`, then `page`. An 
 Read what is there before writing, in this order, and work inside it:
 1. DESIGN.md (and `design/pages/*.md` overrides), PRODUCT.md, `.studio/RECON.md`, the project's conventions file, the acceptance criteria for this page.
 2. The stack: `package.json`, framework (Next App Router, Vite SPA), TypeScript or not, `components.json`.
-3. In a shadcn project, ask the owner to run `npx shadcn@latest info --json` and paste the result (or run it yourself if this session can). Read `base`, `style`, `iconLibrary`, `tailwindVersion`, `tailwindCssFile`, `aliases`, `isRSC`, `resolvedPaths` and the installed components. Never assume Radix, `lucide-react`, `@/` or Tailwind v4.
+3. In a shadcn project, ask the owner to run `shadcn info --json` and paste the result (or run it yourself if this session can). Read `base`, `style`, `iconLibrary`, `tailwindVersion`, `tailwindCssFile`, `aliases`, `isRSC`, `resolvedPaths` and the installed components. Never assume Radix, `lucide-react`, `@/` or Tailwind v4.
 4. The theme file named by `tailwindCssFile` (or `globals.css`, `tokens.css`) and the components already in use.
 Extend the existing components and patterns. A new page uses the project's layout, spacing and copy voice; it does not bring a second design language. Change the whole identity only when the owner asks, and that request goes to visual-design.
 
@@ -81,7 +81,7 @@ Native `form`, one `label` per control, `autocomplete` on personal data, validat
 Read DESIGN.md or the token source, map roles onto shadcn variables and Tailwind `@theme`, pin radius and shadows, add the extra tokens (success, warning, info), set fonts, adjust control heights together, pick a shadcn style by geometry, then restyle variants. Verify contrast with visual-design's `contrast-check.py` and write a short state-matrix page when the owner wants one. Edits the theme file and component variants only.
 
 **setup** (`references/setup.md`)
-Detect the framework and what exists (Tailwind, `components.json`, alias). Produce the command list for new Vite or Next projects or for adding to an existing one, with the files each command touches and a rollback note (commit first). Run them only on the owner's go; then read `info --json` (or ask the owner to paste it). Offer the optional shadcn agent skill (`npx skills add shadcn/ui`) and the shadcn MCP server (`npx shadcn@latest mcp init`); both are the owner's call.
+Detect the framework and what exists (Tailwind, `components.json`, alias). Produce the command list for new Vite or Next projects or for adding to an existing one, with the files each command touches and a rollback note (commit first). Run them only on the owner's go; then read `info --json` (or ask the owner to paste it). Offer the optional shadcn agent skill (`npx skills add shadcn/ui`) and the shadcn MCP server (`shadcn mcp init`); both are the owner's call.
 
 **check** (`references/check.md`; `scripts/component-check.py`)
 Run the script over the target, then read the flagged files and add what a script cannot see: missing states, composition errors, wrong base API, unclear copy, stray raw values the script missed. Report with the finding line below. Edits nothing; fixes are a follow-up the owner picks.

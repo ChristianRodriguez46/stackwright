@@ -39,15 +39,24 @@
 
 Run the check when a project needs more than the basics:
 
-**macOS / Linux / WSL:**
-```bash
-for c in "git --version" "node -v" "npm -v" "pnpm -v" "python3 --version" "uv --version" "php -v" "composer -V" "java -version" "dotnet --version" "go version" "rustc --version" "ruby -v" "flutter --version" "docker --version" "psql --version" "mysql --version" "sqlite3 --version"; do echo "== $c"; $c 2>&1 | head -1; done
+Run each line in a terminal (macOS, Linux, WSL or Windows PowerShell) and paste the output:
 ```
-
-**Windows (PowerShell):**
-```powershell
-"git --version","node -v","npm -v","pnpm -v","python --version","uv --version","php -v","composer -V","java -version","dotnet --version","go version","rustc --version","ruby -v","flutter --version","docker --version","psql --version","mysql --version","sqlite3 --version" | ForEach-Object { "== $_"; try { (Invoke-Expression $_ 2>&1 | Select-Object -First 1) } catch { "not found" } }
+git --version
+node -v
+npm -v
+python3 --version
+php -v
+java -version
+dotnet --version
+go version
+rustc --version
+ruby -v
+docker --version
+psql --version
+mysql --version
+sqlite3 --version
 ```
+On Windows PowerShell, use `python --version` for Python. A "not recognized" or "command not found" line means the tool is not installed. Check only the tools the project needs.
 
 | Tool | Installed version | How it was installed |
 |---|---|---|

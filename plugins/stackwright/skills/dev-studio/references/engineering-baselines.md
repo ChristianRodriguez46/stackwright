@@ -148,7 +148,7 @@ Parallel-safe local run:
 rm -f .studio/tmp/qa.db && <migrate command pointing at .studio/tmp/qa.db>
 PORT=4120 DATABASE_URL=sqlite:///.studio/tmp/qa.db <start command> > .studio/tmp/qa-server.log 2>&1 &
 SERVER_PID=$!
-for i in $(seq 1 30); do curl -fs http://localhost:4120/health && break; sleep 1; done
+# wait for the server: poll http://localhost:4120/health once a second, up to 30 tries
 <test command>
 kill $SERVER_PID
 ```

@@ -9,7 +9,7 @@ Everything here comes from each framework's official docs (links in each section
 ## The steps
 
 1. Check the official docs for the create command, the minimum Node version, the prompts and the flag that stops the scaffolder from setting up git.
-2. Run the scaffolder when this session has a shell and network access and the owner agrees. Otherwise give the owner the command, the prompts and what to answer, the git command and the doc links, and have them share the result.
+2. **Terminal session in the owner's project:** run the scaffolder with the owner's permission. **Web or app chat where the owner asked you to build it:** build it in the workspace (with the scaffolder when the workspace can run it), and at delivery mention once that next time they can run the scaffolder themselves and share the folder as a zip to save usage. **The owner wants to save usage or run it themselves:** give the command, the prompts and what to answer, the git command and the doc links, and work from what they share. See `references/working-environments.md`.
 3. Work from the actual layout: annotate the tree, map the architecture template onto it, put the contracts in the real folders.
 
 **Check Node first:** `node -v`. Use an even-numbered LTS release; odd-numbered versions are not supported by some frameworks (Nuxt, Astro).

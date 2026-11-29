@@ -76,12 +76,12 @@ The new ground per milestone, so the explanation lands where it is needed: packa
 ```html
 <!-- Light: CSS only -->
 <link rel="stylesheet"
-  href="https://cdn.jsdelivr.net/npm/<package>@1.0.0/dist/<p>.min.css"
+  href="https://<cdn>/<package>@1.0.0/dist/<p>.min.css"
   integrity="sha384-…" crossorigin="anonymous">
 
 <!-- Medium: add the module (it starts itself) -->
 <script type="module"
-  src="https://cdn.jsdelivr.net/npm/<package>@1.0.0/dist/<p>.js"
+  src="https://<cdn>/<package>@1.0.0/dist/<p>.js"
   integrity="sha384-…" crossorigin="anonymous"></script>
 
 <!-- Full: also allow heavy modules on this page -->
@@ -140,7 +140,7 @@ flowchart TD
 
 **Release (the owner publishes; neither dev-studio nor ui-build does)**
 - **npm (recommended):** the owner runs `npm publish` (`--access public` for a scoped name). Every npm version appears on jsDelivr and unpkg automatically.
-- **GitHub tags:** commit `dist/`, tag `v1.0.0`, and the owner pushes the tag. Files appear at `https://cdn.jsdelivr.net/gh/<user>/<repo>@1.0.0/dist/…`. No npm account needed.
+- **GitHub tags:** commit `dist/`, tag `v1.0.0`, and the owner pushes the tag. Files appear on CDNs that serve GitHub tags (see the CDN's docs for the URL pattern). No npm account needed.
 - Docs and snippets always pin an exact version and include SRI: `openssl dgst -sha384 -binary dist/<p>.min.css | openssl base64 -A` gives the value after `sha384-`. Never `@latest` in a production snippet.
 - jsDelivr caches version ranges; its purge API refreshes them after a release.
 - jsDelivr serves HTML as plain text, so the docs site lives on GitHub Pages, not the CDN. Keep big demo assets (3D models, videos) out of the package; the docs site hosts them.

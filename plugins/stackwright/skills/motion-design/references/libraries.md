@@ -21,7 +21,7 @@ Load before adding any library, and for `add` when the stack is React. CSS first
 | OGL | Minimal WebGL for shader backgrounds | Much smaller than Three.js |
 | `<model-viewer>` | One 3D product viewer with a poster, controls and AR | A web component |
 | Lottie (lottie-web or dotLottie) | Vector animations exported from After Effects | Each animation file has its own license |
-| anime.js | Small timelines, staggers, property tweens on DOM and plain objects (the quick builders' sun and letter jolts) | MIT. Load it pinned from its official source (npm `animejs`, or jsDelivr `https://cdn.jsdelivr.net/npm/animejs@<version>/`); v3 and v4 APIs differ, so check the docs for the version you pin. Never copy its source into the repo |
+| anime.js | Small timelines, staggers, property tweens on DOM and plain objects (the quick builders' sun and letter jolts) | MIT. Install it from npm (`animejs`) at a pinned version, or load it from a CDN the project already trusts with Subresource Integrity; v3 and v4 APIs differ, so check the docs for the version you pin. Never copy its source into the repo |
 | Canvas 2D (no library) | Scenes, physics heroes, point clouds | The quick builders' snippets (visual-design `references/quick-builder-code.md`) show the pause, still and DPR handling |
 
 Libraries are referenced, never vendored: the project installs them or loads them pinned with Subresource Integrity, and lists them in `CREDITS.md`.
@@ -35,7 +35,7 @@ React Bits is a catalogue of animated React components installed as source into 
 Install through the shadcn CLI, using the registry name pattern `Component-{JS|TS}-{CSS|TW}` (TS with Tailwind is the usual pick):
 
 ```
-npx shadcn@latest add @react-bits/SplitText-TS-TW
+shadcn add @react-bits/SplitText-TS-TW
 ```
 
 If the `@react-bits` registry is not yet in `components.json`, follow the setup on the React Bits site first (ui-build can do this). Each component brings its own dependencies (GSAP, Motion, OGL, three), so check what an install adds before accepting it.

@@ -248,7 +248,7 @@ The canvas valley. Markup, tokens and motion weights are in the comment at the t
              ridges parallax on scroll. Full: adds pointer tilt and dust that parts around the pointer.
    Pauses off screen (IntersectionObserver) and in hidden tabs.
    Optional: anime.js eases the sun into place. Load it yourself, pinned, from the official
-   source (for example https://cdn.jsdelivr.net/npm/animejs@3.2.2/lib/anime.min.js, MIT);
+   source (the `animejs` package on npm, version 3.2.2, MIT);
    without it the sun jumps to its resting place. Written against anime.js v3's API. */
 (() => {
 'use strict';

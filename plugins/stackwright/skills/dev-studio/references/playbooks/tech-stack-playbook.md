@@ -299,11 +299,11 @@ Also check `.github/workflows/*`, `.tool-versions`, `mise.toml` and `.nvmrc`: CI
 ## Language sections
 
 ### TypeScript / JavaScript (Node)
-- **New:** `npm create vite@latest app -- --template svelte-ts` (or `react-ts`, `vue-ts`); `npx sv create`; `npx create-next-app@latest`; `npm create astro@latest`; `npm create hono@latest`.
+- **New:** start from the framework's official scaffolder (Vite, SvelteKit, Next.js, Astro, Hono and others); commands, prompts and doc links are in `node-scaffolding.md`.
 - **Layout:** `src/`; tests next to code (`*.test.ts`) or in `tests/`; e2e in `e2e/`.
 - **Run:** `npm run dev -- --port 4101`.
-- **Test:** Vitest (`npx vitest run`), Playwright for e2e (`npx playwright test`), or `node --test` with no dependencies.
-- **Quality:** `npx tsc --noEmit` (`npx svelte-check` for Svelte); ESLint + Prettier, or Biome.
+- **Test:** Vitest, Playwright for end-to-end tests, or `node --test` with no dependencies, run through the project's `test` script.
+- **Quality:** a type check (`tsc --noEmit`, or `svelte-check` for Svelte) and ESLint + Prettier or Biome, run through the project's scripts.
 - **DB:** Drizzle or Prisma, or `pg` / `better-sqlite3` with placeholders.
 - **Security:** validate request bodies at every boundary (Zod, Valibot); never put untrusted strings into `innerHTML`, `{@html}`, `dangerouslySetInnerHTML`, `eval` or `new Function`; Express: `helmet` and CSRF protection for cookie auth.
 - **Gotchas:** ESM versus CommonJS (`"type": "module"`); use the Node LTS; only the manager runs `npm install` during a parallel build.
@@ -380,7 +380,7 @@ Also check `.github/workflows/*`, `.tool-versions`, `mise.toml` and `.nvmrc`: CI
 rm -f .studio/tmp/qa.db && <migrate command pointing at .studio/tmp/qa.db>
 PORT=4120 DATABASE_URL=sqlite:///.studio/tmp/qa.db <start command> > .studio/tmp/qa-server.log 2>&1 &
 SERVER_PID=$!
-for i in $(seq 1 30); do curl -fs http://localhost:4120/health && break; sleep 1; done
+# wait for the server: poll http://localhost:4120/health once a second, up to 30 tries
 <test command>
 kill $SERVER_PID
 ```
