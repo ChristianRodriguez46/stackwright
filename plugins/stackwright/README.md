@@ -78,7 +78,7 @@ The agents carry no tool restrictions, so a reviewer can load a specialist skill
 
 **Quick builders** (in `skills/visual-design/`): six named visual starting points (Low sun, Field notes, Playfield, Lab map, Redline, Compile) as recipes in `references/quick-builders.md`, plus working code in `assets/quick-builders/`: a Display settings panel (motion, theme, text size, link underlines) and two signature canvas snippets. `references/creative-direction-and-templates.md` covers interpreting a brief, branching and merging concepts, originality checks and saving reusable templates and patterns.
 
-**Libraries are referenced, not bundled.** The skills know which libraries to reach for (shadcn/ui, Tailwind, Base UI, Radix, Motion, GSAP, anime.js, Three.js, OGL, Lottie, Playwright, axe-core and more) and where their official sources are, in `skills/ui-build/references/libraries.md` and `skills/motion-design/references/libraries.md`. Your project installs what it uses and lists it in `CREDITS.md`.
+**Libraries are referenced, not bundled.** The skills know which libraries to reach for (shadcn/ui, Tailwind, Base UI, Radix, Motion, GSAP, anime.js, Three.js, OGL, Lottie, Playwright, axe-core and more) and where their official sources are, in the ui-build and motion-design skills' library guides. Your project installs what it uses and lists it in `CREDITS.md`.
 
 ## First run
 

@@ -74,11 +74,8 @@ Cautions that apply to the whole catalogue: components pull their own dependency
 
 From shadcn/ui's Vite guide. The guide uses pnpm; these are the npm equivalents.
 
-1. **Scaffold a React + TypeScript project**, then make the first git commit (the owner runs it):
-   `npm create vite@latest <app> -- --template react-ts`
-2. **Add Tailwind:**
-   `npm install tailwindcss @tailwindcss/vite`
-   Replace everything in `src/index.css` with `@import "tailwindcss";`
+1. **Scaffold a React + TypeScript project** with Vite's official scaffolder and its `react-ts` template (see `dev-studio`'s node-scaffolding playbook), then make the first git commit.
+2. **Add Tailwind:** install the `tailwindcss` and `@tailwindcss/vite` packages, then replace everything in `src/index.css` with `@import "tailwindcss";`
 3. **Add the `@` import alias.** In both `tsconfig.json` and `tsconfig.app.json`, under `compilerOptions`, set the base URL to the project root and map the `@` prefix to the `src` folder, exactly as the shadcn/ui Vite guide below shows.
 4. **Configure Vite.** Add the Node type definitions as a dev dependency. In `vite.config.ts`, add `tailwindcss()` (from `@tailwindcss/vite`) to `plugins` next to `react()`, and add a `resolve.alias` entry that maps `@` to the `src` folder, as the same guide shows.
 5. **Initialize shadcn/ui** with the shadcn CLI's `init` command, and answer its prompts.
