@@ -35,12 +35,12 @@ No script runs commands through a shell string, downloads code, or changes your 
 
 ## Supported versions
 
-Security fixes go into the latest release only. Update to the newest version before reporting, in case the problem is already fixed.
+This is a personal project, maintained in spare time and provided as is (see [LICENSE](LICENSE)). When fixes are made, they go into the latest release only, so update to the newest version before reporting in case the problem is already fixed.
 
-| Version | Supported |
+| Version | Fixes, when made |
 |---|---|
-| 2.2.x (latest) | Yes |
-| Earlier than 2.2 | No |
+| Latest release | Yes |
+| Older releases | No |
 
 The version number is in `.claude-plugin/plugin.json`.
 
@@ -58,17 +58,12 @@ One problem per report makes each easier to track and fix.
 
 ## What to expect
 
-This is a volunteer-maintained project, so these are aims rather than guarantees:
-- **Acknowledgement** within 7 days of your report.
-- **A first assessment** (confirmed, needs more information, or out of scope) within 14 days.
-- **A fix** as soon as practical, prioritized by severity. You'll get updates in the private advisory as work progresses.
-- **Credit** in the advisory and release notes once it is fixed, if you would like it.
+There is no guaranteed response time, and no guarantee that a report will be answered or fixed. Reports are read when time allows, and confirmed problems are fixed on a best-effort basis. If a fix is made, the reporter can be credited in the advisory and release notes, if they would like.
 
 ## Disclosure
 
-This project follows coordinated disclosure:
-- Please keep the details private until a fixed version is released, or for 90 days after your report, whichever comes first. If a fix needs more time, we will explain why in the advisory and agree a date with you.
-- Once a fix is released, the advisory is published with a description of the problem, the affected versions and the fixed version.
+- Please give the maintainer a reasonable chance to look at a report before sharing details publicly.
+- If you get no reply and you decide to disclose, please give users a way to protect themselves (for example, which skill or script to avoid) rather than step-by-step exploit details.
 - Good-faith research is welcome. Test only on your own machine, projects and accounts; do not access other people's data or systems, and stop and report if you come across any.
 
 ## Scope
