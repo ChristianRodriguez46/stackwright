@@ -8,6 +8,9 @@
   },
   "homepage": "https://github.com/ChristianRodriguez46/stackwright",
   "repository": "https://github.com/ChristianRodriguez46/stackwright",
+  "documentationUrl": "https://github.com/ChristianRodriguez46/stackwright/blob/main/plugins/stackwright/README.md",
+  "privacyPolicyUrl": "https://github.com/ChristianRodriguez46/stackwright/blob/main/plugins/stackwright/PRIVACY.md",
+  "supportUrl": "https://github.com/ChristianRodriguez46/stackwright/issues",
   "license": "MIT",
   "keywords": [
     "software",
