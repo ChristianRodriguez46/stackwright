@@ -13,6 +13,8 @@ In Claude Code:
 /plugin install stackwright@stackwright
 ```
 
+The skills also work in other agents that support the open Agent Skills standard, such as OpenAI Codex, GitHub Copilot and Gemini CLI: see [Use the skills in other agents](plugins/stackwright/README.md#use-the-skills-in-other-agents).
+
 ## What is in this repository
 
 | Folder | What it holds |
