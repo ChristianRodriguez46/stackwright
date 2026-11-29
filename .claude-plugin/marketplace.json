@@ -10,7 +10,7 @@
   "plugins": [
     {
       "name": "dev-studio",
-      "source": "./",
+      "source": "./plugins/dev-studio",
       "description": "A software studio in seven skills: dev-studio manages a job from idea to delivered code and routes the look, motion, UI code, UX review and browser testing to six specialist skills.",
       "version": "2.2.0",
       "license": "MIT"

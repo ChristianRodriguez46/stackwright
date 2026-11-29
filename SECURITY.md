@@ -18,18 +18,18 @@ The sub-agents (`builder`, `fresh-reviewer`, `persona-walker`) run in your same 
 
 ## The helper scripts
 
-All scripts are readable source; nothing is compiled or minified.
+The installed plugin contains only Markdown, JSON and an image. The optional helper scripts live in this repository's `tools/` folder and run only if you clone the repository and Claude runs one for a task. All scripts are readable source; nothing is compiled or minified.
 
 | Script | Needs | Reads | Writes | Runs other programs |
 |---|---|---|---|---|
-| `dev-studio/scripts/studio.py` | Python 3.8+ | Your repo's files and git history | A zip you name | `git`, as an argument list |
-| `visual-design/scripts/*.py` | Python 3.8+ | Files you point it at | A report or JSON you name | None |
-| `motion-design/scripts/motion-scan.py` | Python 3.8+ | Files you point it at | Report to the terminal | None |
-| `ui-build/scripts/component-check.py` | Python 3.8+ | Files you point it at | Report to the terminal | None |
-| `reference-study/scripts/colors.py`, `sample_palette.py` | Python 3.8+ (Pillow for the sampler) | Images you give it | Report | None |
-| `reference-study/scripts/measure.mjs`, `browser-qa/scripts/qa-pass.mjs` | Node and your own Playwright install | The URL you give it | Screenshots and reports in `.studio/` | `npm root -g` to find Playwright |
-| `reference-study/scripts/recording.mjs`, `palette.mjs` | Node and ffmpeg | A recording or image you give it | Frames and a report | `ffmpeg`, as an argument list |
-| `browser-qa/scripts/compare.mjs` | Node and Playwright | Two screenshots | A diff image and report | `npm root -g` |
+| `tools/dev-studio/scripts/studio.py` | Python 3.8+ | Your repo's files and git history | A zip you name | `git`, as an argument list |
+| `tools/visual-design/scripts/*.py` | Python 3.8+ | Files you point it at | A report or JSON you name | None |
+| `tools/motion-design/scripts/motion-scan.py` | Python 3.8+ | Files you point it at | Report to the terminal | None |
+| `tools/ui-build/scripts/component-check.py` | Python 3.8+ | Files you point it at | Report to the terminal | None |
+| `tools/reference-study/scripts/colors.py`, `sample_palette.py` | Python 3.8+ (Pillow for the sampler) | Images you give it | Report | None |
+| `tools/reference-study/scripts/measure.mjs`, `tools/browser-qa/scripts/qa-pass.mjs` | Node and your own Playwright install | The URL you give it | Screenshots and reports in `.studio/` | `npm root -g` to find Playwright |
+| `tools/reference-study/scripts/recording.mjs`, `palette.mjs` | Node and ffmpeg | A recording or image you give it | Frames and a report | `ffmpeg`, as an argument list |
+| `tools/browser-qa/scripts/compare.mjs` | Node and Playwright | Two screenshots | A diff image and report | `npm root -g` |
 
 No script runs commands through a shell string, downloads code, or changes your global settings. The self-tests are listed in the README.
 
@@ -42,7 +42,7 @@ This is a personal project, maintained in spare time and provided as is (see [LI
 | Latest release | Yes |
 | Older releases | No |
 
-The version number is in `.claude-plugin/plugin.json`.
+The version number is in `plugins/dev-studio/.claude-plugin/plugin.json`.
 
 ## Reporting a vulnerability
 
@@ -68,7 +68,7 @@ There is no guaranteed response time, and no guarantee that a report will be ans
 
 ## Scope
 
-**In scope:** the files in this repository: the skills' instructions, the agents, the commands, the helper scripts and the code snippets. Examples: an instruction or script that sends data somewhere undisclosed, runs a command the user did not ask for, skips a confirmation the docs promise, or writes outside the places listed in [PRIVACY.md](PRIVACY.md).
+**In scope:** the files in this repository: the plugin in `plugins/dev-studio/` (skills, agents, commands, code snippets) and the helper scripts in `tools/`. Examples: an instruction or script that sends data somewhere undisclosed, runs a command the user did not ask for, skips a confirmation the docs promise, or writes outside the places listed in [PRIVACY.md](plugins/dev-studio/PRIVACY.md).
 
 **Out of scope here (please report to the right place instead):**
 - **Claude itself, Claude Code or the Claude apps:** report to Anthropic through its [Responsible Disclosure Policy](https://www.anthropic.com/responsible-disclosure-policy).
