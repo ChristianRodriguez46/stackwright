@@ -144,13 +144,14 @@ For each acceptance criterion cover: the happy path; each error status the endpo
 - If something cannot be tested here, write down exactly what and why.
 
 Parallel-safe local run:
+Start the test server only when the owner has asked for the tests to run, and stop it as soon as they finish:
+
 ```bash
 rm -f .studio/tmp/qa.db && <migrate command pointing at .studio/tmp/qa.db>
-PORT=4120 DATABASE_URL=sqlite:///.studio/tmp/qa.db <start command> > .studio/tmp/qa-server.log 2>&1 &
-SERVER_PID=$!
-# wait for the server: poll http://localhost:4120/health once a second, up to 30 tries
+# start the app with PORT=4120 and DATABASE_URL=sqlite:///.studio/tmp/qa.db in a second terminal
+# wait until http://localhost:4120/health answers, then run:
 <test command>
-kill $SERVER_PID
+# then stop the server
 ```
 If the production database engine cannot run here, test on SQLite only when the SQL is portable, and list what was not tested against the real engine.
 

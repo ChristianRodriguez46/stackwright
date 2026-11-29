@@ -54,7 +54,7 @@ Evidence: <source lines>   Assumptions: <marked>
 
 ## 5. Running a walk
 
-Give each persona its own isolated run (a separate sub-agent when available, else a separate pass with the previous persona's output cleared). Isolation stops personas echoing each other. Run each twice. Differences between the two runs show unstable answers; report those as weak signals.
+Give each persona its own isolated run: a separate sub-agent when available and the owner has agreed to start them (say how many first), else a separate pass here with the previous persona's output cleared. Isolation stops personas echoing each other. Run each twice. Differences between the two runs show unstable answers; report those as weak signals.
 
 Each run gets: the persona card, the artifact (screens, text, or a description of the flow, without the owner's hopes or who built it), and the neutral prompts below. It answers in first person, in plain language, in its own voice, in open text. Combine with the four walkthrough questions per step (`ia-and-walkthrough.md` §2) when the task is a flow.
 

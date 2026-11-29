@@ -4,7 +4,7 @@
 
 dev-studio runs with **the same permissions your Claude session already has**. It adds no permissions, installs no hooks or MCP servers, and starts no background processes. If your client asks you to approve commands or file edits, it still asks for every action dev-studio takes.
 
-The sub-agents (`builder`, `fresh-reviewer`, `persona-walker`) run in your same session. Their limits, such as "findings only, edit nothing" for reviewers, are instructions in the agent files, not technical locks.
+The sub-agents (`builder`, `fresh-reviewer`, `persona-walker`) run in your same session, and only after you agree: before starting any, the skills say which agents, how many and why, and ask. Without your yes, the same work runs in the main conversation. Their limits, such as "findings only, edit nothing" for reviewers, are instructions in the agent files, not technical locks.
 
 ## Safety rules built into the skills
 

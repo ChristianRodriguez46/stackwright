@@ -66,7 +66,7 @@ Show it before editing; delete nothing until the owner has seen the Files line.
 1. Tokens first (DESIGN.md and the token file), so library components and custom parts change together; ui-build maps them onto shadcn and Tailwind where the project uses them.
 2. Shared pieces next: nav, footer, buttons, fields.
 3. Then pages, starting with the most visited. At full depth, build the first screen alone and have it reviewed in a fresh context (`critique.md` §7) before the sections below it.
-4. For several pages at restyle or full, freeze the system in DESIGN.md after the first page so later pages follow it. With more than three pages, dev-studio may hand each page to its own sub-agent along with DESIGN.md and this file.
+4. For several pages at restyle or full, freeze the system in DESIGN.md after the first page so later pages follow it. With more than three pages, dev-studio may offer to hand each page to its own sub-agent, along with DESIGN.md and this file, and does so only if the owner agrees.
 5. Where the layout was kept (polish, restyle), layout and spacing problems become notes telling the owner which depth would fix them. Do not re-space a page you were told to keep.
 
 ## 7. After: the sweep and the handoff

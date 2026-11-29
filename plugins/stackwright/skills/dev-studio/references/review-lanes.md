@@ -19,7 +19,7 @@ Every reviewer is fresh: it gets the SPEC or a rules summary, the standards dige
 **M size:** one combined code reviewer (mid tier) covering all of §2 in one pass, beside browser-qa, and visual-design `critique` and ux-review when there is UI.
 **L size, or auth, payments or personal data:** the §2 lanes as separate cards in one message, security on the strong tier, and two independent reviewers at the ship gate.
 
-**Two independent reviewers (ship gate for L and for design-led work about to ship):** same rubric, same inputs, no shared context, launched together. Both must pass. Disagreements are checked by the manager against the code, not averaged. After fixes, both re-review only the changed parts. Three rounds at most, then the owner decides.
+**Two independent reviewers (ship gate for L and for design-led work about to ship):** same rubric, same inputs, no shared context, launched together once the owner agrees (otherwise two separate passes here, each starting from the inputs only). Both must pass. Disagreements are checked by the manager against the code, not averaged. After fixes, both re-review only the changed parts. Three rounds at most, then the owner decides.
 
 ## 2. The code review lanes
 

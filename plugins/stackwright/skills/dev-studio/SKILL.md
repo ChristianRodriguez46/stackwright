@@ -11,7 +11,7 @@ Manages any software job from idea to delivered code, in any language. It shapes
 
 Three promises: **fast** (independent work runs in parallel, every project starts from a template), **understood** (the owner chooses with the trade-offs in view, can run everything on their own machine, and learns the code), **lean** (the fewest tokens for the same quality).
 
-The owner calls it as `/dev-studio <mode> [target]` or in plain words. Calling this skill is the owner's standing request to use sub-agents for the lanes described here, within the caps below. With no Agent or Task tool, run the same lanes yourself in sequence; the files and gates stay the same.
+The owner calls it as `/dev-studio <mode> [target]` or in plain words. Calling this skill does not by itself approve sub-agents (see Inline or sub-agents). With no Agent or Task tool, or without the owner's go, run the same lanes yourself in sequence; the files and gates stay the same.
 
 ## Quick commands
 
@@ -83,8 +83,9 @@ Decide what the job is, then run the skills in order. Engineering stays here; ev
 ## Inline or sub-agents
 
 - **Inline (default for XS and S):** load the specialist with the Skill tool and do the work in this context. Also inline: single-specialist requests, reviews of three files or fewer, anything whose context is already loaded.
-- **Sub-agents (M and up, only when the split is real):** independent lanes, build slices that do not import each other, the verify lanes, and big reads that should come back as a summary.
-- **Always a fresh sub-agent:** any review of work this skill or a builder produced (visual-design `critique`, ux-review, browser-qa, the code review lanes), so nothing grades its own work. Never a fork that inherits the builder's reasoning.
+- **Sub-agents only with the owner's go.** Before the first sub-agent in a job, say which agents you would start, how many, and what each does, and ask. Start them only after the owner agrees. One yes can cover the whole job ("yes, use agents for this project"); a no means the same lanes run here, one after another. A request that itself asks for agents ("review this in a fresh agent", "build the slices in parallel") counts as the yes. Never start agents, background processes or scheduled jobs the owner did not ask for or approve.
+- **Sub-agents (M and up, only when the split is real, and only with the owner's go):** independent lanes, build slices that do not import each other, the verify lanes, and big reads that should come back as a summary.
+- **Reviews in a fresh sub-agent when approved:** any review of work this skill or a builder produced (visual-design `critique`, ux-review, browser-qa, the code review lanes) runs in a fresh sub-agent once the owner has approved agents, so nothing grades its own work; never a fork that inherits the builder's reasoning. Without approval, run the review here as a separate pass that starts from the spec and the files only, and say so in the report.
 - **Caps:** at most 4 sub-agents at once by default (the owner can raise or lower it). Launch a lane's agents in one message. Tiers: fastest for mechanical work and recon, mid for builders and reviewers, strongest for design and architecture gates, core logic, hard bugs and security review of auth, payments or personal data. The owner's profile overrides the tiers.
 - **Agent types:** when the session lists `fresh-reviewer`, `builder` or `persona-walker` (they ship with the plugin, sometimes under a plugin prefix), use them; otherwise use a general agent and put the same rules in the card.
 - **Sub-agents may not see the owner's docs** (a claude.ai Project, a home-folder config). Before a lane starts, copy what it needs into `.studio/standards/` as a one-page digest and name that file in the card.

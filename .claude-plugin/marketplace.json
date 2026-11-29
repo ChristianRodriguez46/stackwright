@@ -12,7 +12,7 @@
       "name": "stackwright",
       "source": "./plugins/stackwright",
       "description": "A software development studio in seven skills: a manager skill plus six specialists for design, motion, UI code, UX review and browser testing.",
-      "version": "2.3.0",
+      "version": "2.3.1",
       "license": "MIT"
     }
   ]

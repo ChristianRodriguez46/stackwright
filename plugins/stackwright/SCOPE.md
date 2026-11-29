@@ -12,6 +12,7 @@ What dev-studio is for, what it leaves to you, and where its results stop. None 
 ## What it leaves to you
 
 - **Pushing, merging, publishing and deploying.** It follows the push policy you choose and asks until you have chosen. It does not deploy to production on its own.
+- **Starting sub-agents.** Before starting any, it says which agents, how many and why, and asks. Without your yes, the work runs in the main conversation.
 - **Installing software on your machine.** It gives the commands, or runs them when you agree and the session can.
 - **Accounts and credentials.** It never asks for passwords, tokens or keys, and does not create accounts for you.
 - **Final decisions.** It recommends one option with the trade-off; the choice is yours.

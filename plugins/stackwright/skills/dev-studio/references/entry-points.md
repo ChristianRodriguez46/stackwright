@@ -44,7 +44,7 @@ The full check, all lanes together, no building.
 
 1. Recon (fast tier) and the verify command. If verify fails, report that first: the other lanes would only rediscover it.
 2. Find out what is runnable. A local URL, or a start command from RECON, lets browser-qa run. Source only: the browser lanes become code-read reviews labeled evidence-gap, with the owner's command to start the app listed under REQUESTS.
-3. Launch fresh lanes in one message, 4 at most:
+3. Tell the owner which lanes the audit will run and ask whether to start them as fresh sub-agents (4 at most, in one message). With a yes, launch them; with a no, run the same lanes here one after another:
    - code review (`review-lanes.md` §2; split security out on the strong tier when there is auth, payments or personal data);
    - browser-qa `check` (plus `responsive`; `motion` for design-led sites);
    - visual-design `critique` (waits for browser-qa's screenshots when it can);

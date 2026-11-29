@@ -27,6 +27,7 @@ Shared files belong to the manager: manifests, lockfiles, root config, route reg
 
 ## 4. Mechanics
 
+- **Owner's go first.** Start sub-agents only after the owner agrees to the plan that uses them (which agents, how many, what each does), or when their request itself asks for agents. Without it, run the lanes in sequence here.
 - **Cap: 4 sub-agents at once.** Launch a lane's agents in one message.
 - **Fresh agents for reviewers, never forks,** so they do not grade work whose reasoning they inherited. Reviewers get the SPEC (or a rules summary), the standards digest, the template's known failure modes and the changed files; never the builders' reports.
 - **Overlapping slices in a git repo:** worktree isolation, merged during integration.

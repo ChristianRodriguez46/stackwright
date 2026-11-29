@@ -376,13 +376,14 @@ Also check `.github/workflows/*`, `.tool-versions`, `mise.toml` and `.nvmrc`: CI
 | QA runner | 4120 | `.studio/tmp/qa.db` |
 | Design and accessibility reviewer | 4130 | `.studio/tmp/design.db` |
 
+Start the test server only when the owner has asked for the tests to run, and stop it as soon as they finish:
+
 ```bash
 rm -f .studio/tmp/qa.db && <migrate command pointing at .studio/tmp/qa.db>
-PORT=4120 DATABASE_URL=sqlite:///.studio/tmp/qa.db <start command> > .studio/tmp/qa-server.log 2>&1 &
-SERVER_PID=$!
-# wait for the server: poll http://localhost:4120/health once a second, up to 30 tries
+# start the app with PORT=4120 and DATABASE_URL=sqlite:///.studio/tmp/qa.db in a second terminal
+# wait until http://localhost:4120/health answers, then run:
 <test command>
-kill $SERVER_PID
+# then stop the server
 ```
 
 Never test against production or real data. If the production database engine cannot run in the workspace, test on SQLite only when the SQL is portable, and list what was not tested against the real engine. Browser checks and screenshots are browser-qa's job.
