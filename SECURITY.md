@@ -42,7 +42,7 @@ This is a personal project, maintained in spare time and provided as is (see [LI
 | Latest release | Yes |
 | Older releases | No |
 
-The version number is in `plugins/dev-studio/.claude-plugin/plugin.json`.
+The version number is in `plugins/stackwright/.claude-plugin/plugin.json`.
 
 ## Reporting a vulnerability
 
@@ -68,7 +68,7 @@ There is no guaranteed response time, and no guarantee that a report will be ans
 
 ## Scope
 
-**In scope:** the files in this repository: the plugin in `plugins/dev-studio/` (skills, agents, commands, code snippets) and the helper scripts in `tools/`. Examples: an instruction or script that sends data somewhere undisclosed, runs a command the user did not ask for, skips a confirmation the docs promise, or writes outside the places listed in [PRIVACY.md](plugins/dev-studio/PRIVACY.md).
+**In scope:** the files in this repository: the plugin in `plugins/stackwright/` (skills, agents, commands, code snippets) and the helper scripts in `tools/`. Examples: an instruction or script that sends data somewhere undisclosed, runs a command the user did not ask for, skips a confirmation the docs promise, or writes outside the places listed in [PRIVACY.md](plugins/stackwright/PRIVACY.md).
 
 **Out of scope here (please report to the right place instead):**
 - **Claude itself, Claude Code or the Claude apps:** report to Anthropic through its [Responsible Disclosure Policy](https://www.anthropic.com/responsible-disclosure-policy).

@@ -1,6 +1,6 @@
 # Helper scripts
 
-Optional scripts the dev-studio skills can run: contrast and color checks, design-tell and motion scanners, a component checker, browser QA and screenshot comparison, reference measuring, and the delivery check. They are kept outside the plugin folder, so installing the plugin does not install them.
+Optional scripts the stackwright skills can run: contrast and color checks, design-tell and motion scanners, a component checker, browser QA and screenshot comparison, reference measuring, and the delivery check. They are kept outside the plugin folder, so installing the plugin does not install them.
 
 ## Using them
 

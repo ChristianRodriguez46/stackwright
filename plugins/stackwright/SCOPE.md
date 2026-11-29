@@ -34,10 +34,10 @@ What dev-studio is for, what it leaves to you, and where its results stop. None 
 
 ## Support and updates
 
-dev-studio is a personal project shared for anyone to use, provided as is under the MIT License. Issues and suggestions are welcome, but there is no guaranteed response, fix or update schedule. You are free to fork it and adapt it to your own needs.
+stackwright is a personal project shared for anyone to use, provided as is under the MIT License. Issues and suggestions are welcome, but there is no guaranteed response, fix or update schedule. You are free to fork it and adapt it to your own needs.
 
 ## Requirements
 
 The skills themselves need nothing. The optional helper scripts need Python 3.8+ (standard library), and for browser work Node with Playwright and a Chromium-based browser; ffmpeg for recordings; git for delivery checks. See the README for details and self-tests.
 
-See also: [PRIVACY.md](PRIVACY.md) and [SECURITY.md](https://github.com/ChristianRodriguez46/dev-studio/blob/main/SECURITY.md).
+See also: [PRIVACY.md](PRIVACY.md) and [SECURITY.md](https://github.com/ChristianRodriguez46/stackwright/blob/main/SECURITY.md).

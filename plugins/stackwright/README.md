@@ -1,4 +1,4 @@
-# dev-studio
+# stackwright
 
 A software studio for Claude in seven skills. `dev-studio` manages a job from idea to delivered code and does the engineering itself. Six specialist skills own the look, references, motion, UI code, UX review and browser testing. Each skill also works on its own.
 
@@ -9,11 +9,11 @@ It works in Claude Code and anywhere Claude loads plugins or skills, for any lan
 In Claude Code:
 
 ```
-/plugin marketplace add ChristianRodriguez46/dev-studio
-/plugin install dev-studio@dev-studio
+/plugin marketplace add ChristianRodriguez46/stackwright
+/plugin install stackwright@stackwright
 ```
 
-Or clone the repository and point your client at `plugins/dev-studio/` (a standard plugin: `.claude-plugin/plugin.json`, `skills/`, `agents/`, `commands/`). To use a single skill without the plugin, copy its folder from `skills/` into your skills directory.
+Or clone the repository and point your client at `plugins/stackwright/` (a standard plugin: `.claude-plugin/plugin.json`, `skills/`, `agents/`, `commands/`). To use a single skill without the plugin, copy its folder from `skills/` into your skills directory.
 
 ## Skills
 
@@ -53,7 +53,7 @@ Call a skill with no mode (or with `menu`) to get its modes as clickable choices
 | `/qa [url]` | `/browser-qa check <url>` |
 | `/explain [target]` | `/dev-studio explain <target>` |
 
-In some apps they appear with the plugin prefix (`/dev-studio:critique`).
+In some apps they appear with the plugin prefix (`/stackwright:critique`).
 
 ## What is inside
 
@@ -130,7 +130,7 @@ node tools/browser-qa/scripts/self-test.mjs
 ## Privacy, security and scope
 
 - [PRIVACY.md](PRIVACY.md): what the plugin touches, where data goes, and what you control. In short: it collects nothing, runs nothing in the background, and writes only to your project or a folder you choose.
-- [SECURITY.md](https://github.com/ChristianRodriguez46/dev-studio/blob/main/SECURITY.md): the safety rules built into the skills, what each optional helper script reads, writes and runs, and how to report a vulnerability.
+- [SECURITY.md](https://github.com/ChristianRodriguez46/stackwright/blob/main/SECURITY.md): the safety rules built into the skills, what each optional helper script reads, writes and runs, and how to report a vulnerability.
 - [SCOPE.md](SCOPE.md): what dev-studio does, what it leaves to you, and where its results stop.
 
 ## Contributing

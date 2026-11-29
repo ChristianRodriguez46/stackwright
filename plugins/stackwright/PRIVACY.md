@@ -1,6 +1,6 @@
 # Privacy
 
-dev-studio is a set of instructions that Claude reads inside your own session, plus optional helper scripts kept in the source repository's `tools/` folder (not installed with the plugin). This page explains what it touches, where data goes, and what you control.
+stackwright is a set of instructions that Claude reads inside your own session, plus optional helper scripts kept in the source repository's `tools/` folder (not installed with the plugin). This page explains what it touches, where data goes, and what you control.
 
 ## The short version
 

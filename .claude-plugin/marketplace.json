@@ -1,18 +1,18 @@
 {
-  "name": "dev-studio",
+  "name": "stackwright",
   "owner": {
     "name": "ChristianRodriguez46",
     "url": "https://github.com/ChristianRodriguez46"
   },
   "metadata": {
-    "description": "The dev-studio plugin: a manager skill plus six specialist skills for building, designing, reviewing and testing software."
+    "description": "The stackwright plugin: a manager skill plus six specialist skills for building, designing, reviewing and testing software."
   },
   "plugins": [
     {
-      "name": "dev-studio",
-      "source": "./plugins/dev-studio",
-      "description": "A software studio in seven skills: dev-studio manages a job from idea to delivered code and routes the look, motion, UI code, UX review and browser testing to six specialist skills.",
-      "version": "2.2.0",
+      "name": "stackwright",
+      "source": "./plugins/stackwright",
+      "description": "A software development studio in seven skills: a manager skill plus six specialists for design, motion, UI code, UX review and browser testing.",
+      "version": "2.3.0",
       "license": "MIT"
     }
   ]
