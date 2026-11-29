@@ -2,7 +2,6 @@
   "name": "stackwright",
   "version": "2.3.0",
   "description": "A software development studio in seven skills: the dev-studio manager takes a job from idea to delivered code in any language or stack, and routes the look, motion, UI code, UX review and browser testing to six specialist skills, with 36 selectable personas, architecture templates, stack playbooks and quick builders.",
-  "icon": ".claude-plugin/sw1024.png",
   "author": {
     "name": "ChristianRodriguez46",
     "url": "https://github.com/ChristianRodriguez46"
